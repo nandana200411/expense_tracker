@@ -1,16 +1,72 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Expense List</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #a1c4fd, #c2e9fb);
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container-box {
+            max-width: 700px;
+            margin: auto;
+            margin-top: 40px;
+        }
+
+        .card-custom {
+            background: white;
+            border-radius: 18px;
+            padding: 20px 25px;
+            margin-bottom: 18px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            transition: 0.3s ease;
+        }
+
+        .card-custom:hover {
+            transform: scale(1.02);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #004085;
+        }
+
+        .category {
+            font-size: 16px;
+            color: #007bff;
+            font-weight: 500;
+        }
+    </style>
+
 </head>
 <body>
 
+<div class="container-box">
+
     {% for e in expenses %}
-    <li>{{e.category}}</li>
-    <li>{{e.title}}</li>
-    <br>
+        <div class="card-custom">
+            
+            <div class="category">📌 {{ e.category }}</div>
+            <div class="title">{{ e.title }}</div>
+        </div>
+    {% empty %}
+        <h3 class="text-center mt-5 text-dark">No Expenses Found 😞</h3>
     {% endfor %}
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
 </body>
 </html>
